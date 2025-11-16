@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSI Database - Movie Prop</title>
+<style>
+    body {
+        font-family: 'Courier New', monospace;
+        background-color: #0a0a0a;
+        color: #00ff00;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #ff0000;
+        text-shadow: 0 0 5px #ff0000;
+    }
+    input, button {
+        padding: 8px;
+        margin: 5px;
+        font-size: 16px;
+        background-color: #111;
+        color: #00ff00;
+        border: 1px solid #00ff00;
+    }
+    input:focus, button:hover {
+        outline: none;
+        border-color: #ff0000;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        color: #00ff00;
+    }
+    th, td {
+        border: 1px solid #00ff00;
+        padding: 10px;
+        text-align: left;
+        vertical-align: middle;
+    }
+    th {
+        background-color: #111;
+    }
+    td img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border: 1px solid #00ff00;
+    }
+    tr:hover {
+        background-color: #111;
+        color: #ff0000;
+    }
+</style>
+</head>
+<body>
+<h1>CSI Database</h1>
+
+<label for="search">Search Name / Item:</label>
+<input type="text" id="search" placeholder="Enter any name or item">
+<button onclick="searchDatabase()">Search</button>
+
+<table id="results">
+    <thead>
+        <tr>
+            <th>Mugshot</th>
+            <th>Name / Item</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+<script>
+// Base database (all names/items must appear)
+const database = [
+    { name: "Wisdom Underwood", type: "Fugitive", status: "Wanted", notes: "Last seen in Chicago" },
+    { name: "John Doe", type: "Fugitive", status: "Captured", notes: "In custody since 2023" },
+    { name: "Jane Smith", type: "Fugitive", status: "Wanted", notes: "Armed and dangerous" },
+    { name: "Red Leather Belt", type: "Evidence", status: "Found", notes: "Recovered at crime scene #23" },
+    { name: "Silver Watch", type: "Evidence", status: "Missing", notes: "Reported stolen" }
+];
+
+// Random boy/girl images (from placeholder source)
+const boyImages = [
+    "https://i.pravatar.cc/50?img=3",
+    "https://i.pravatar.cc/50?img=5",
+    "https://i.pravatar.cc/50?img=7",
+    "https://i.pravatar.cc/50?img=8"
+];
+const girlImages = [
+    "https://i.pravatar.cc/50?img=10",
+    "https://i.pravatar.cc/50?img=12",
+    "https://i.pravatar.cc/50?img=15",
+    "https://i.pravatar.cc/50?img=18"
+];
+
+function getRandomImage(array) {
+    return array[Math.floor(Math.random() * array.length)];
+}
+
+function searchDatabase() {
+    const query = document.getElementById("search").value.toLowerCase();
+    const tbody = document.getElementById("results").querySelector("tbody");
+    tbody.innerHTML = "";
+
+    database.forEach(item => {
+        // For every search, show all items regardless of query
+        // Each item gets two rows: one boy, one girl
+        const rowBoy = document.createElement("tr");
+        rowBoy.innerHTML = `
+            <td><img src="${getRandomImage(boyImages)}" alt="Boy"></td>
+            <td>${item.name}</td>
+            <td>${item.type}</td>
+            <td>${item.status}</td>
+            <td>${item.notes}</td>
+        `;
+        tbody.appendChild(rowBoy);
+
+        const rowGirl = document.createElement("tr");
+        rowGirl.innerHTML = `
+            <td><img src="${getRandomImage(girlImages)}" alt="Girl"></td>
+            <td>${item.name}</td>
+            <td>${item.type}</td>
+            <td>${item.status}</td>
+            <td>${item.notes}</td>
+        `;
+        tbody.appendChild(rowGirl);
+    });
+}
+</script>
+</body>
+</html>
